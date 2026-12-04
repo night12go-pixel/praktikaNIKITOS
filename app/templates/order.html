@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Заказ №{{ o.id }}{% endblock %}
+{% block content %}
+<h1>Заказ №{{ o.id }} <span class="badge {{ o.status }}">{{ statuses[o.status] }}</span></h1>
+<p class="muted">{{ o.created_at }} · {{ o.name }}, {{ o.phone }}<br>{{ o.address }}</p>
+<table>
+  <tr><th>Товар</th><th>Цена</th><th>Кол-во</th><th>Сумма</th></tr>
+  {% for it in items %}
+  <tr><td>{{ it.name }}</td><td>{{ it.price|money }}</td><td>{{ it.qty }}</td><td>{{ (it.price * it.qty)|money }}</td></tr>
+  {% endfor %}
+</table>
+<p class="total">Итого: {{ o.total|money }}</p>
+{% if user.is_admin %}
+<form method="post" action="{{ url_for('admin.set_status', order_id=o.id) }}" class="row">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <select name="status">
+    {% for key, label in statuses.items() %}<option value="{{ key }}" {{ 'selected' if key == o.status }}>{{ label }}</option>{% endfor %}
+  </select>
+  <button>Сменить статус</button>
+</form>
+{% endif %}
+{% endblock %}

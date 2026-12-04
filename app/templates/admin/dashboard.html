@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Админка{% endblock %}
+{% block content %}
+<h1>Админ-панель</h1>
+<p>
+  <a class="btn" href="{{ url_for('admin.products_list') }}">Товары</a>
+  <a class="btn" href="{{ url_for('admin.product_new') }}">+ Новый товар</a>
+</p>
+<div class="stats">
+  <div class="card"><b>{{ stats.orders }}</b><div class="muted small">заказов</div></div>
+  <div class="card"><b>{{ stats.revenue|money }}</b><div class="muted small">выручка</div></div>
+  <div class="card"><b>{{ stats.low_stock }}</b><div class="muted small">товаров на исходе</div></div>
+</div>
+<h2>Заказы</h2>
+<p>
+  <a href="{{ url_for('admin.dashboard') }}">Все</a>
+  {% for key, label in statuses.items() %} · <a href="{{ url_for('admin.dashboard', status=key) }}">{{ label }}</a>{% endfor %}
+</p>
+<table>
+  {% for o in orders %}
+  <tr>
+    <td><a href="{{ url_for('shop.order_view', order_id=o.id) }}">№{{ o.id }}</a></td>
+    <td>{{ o.email }}</td><td>{{ o.total|money }}</td>
+    <td><span class="badge {{ o.status }}">{{ statuses[o.status] }}</span></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

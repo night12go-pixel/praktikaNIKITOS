@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pic %}
+{% block title %}Корзина{% endblock %}
+{% block content %}
+<h1>Корзина</h1>
+{% if not lines %}
+  <p class="muted">Корзина пуста.</p><a href="{{ url_for('shop.catalog') }}">Перейти в каталог</a>
+{% else %}
+<table>
+  <tr><th>Товар</th><th>Цена</th><th>Кол-во</th><th>Сумма</th><th></th></tr>
+  {% for l in lines %}
+  <tr>
+    <td class="prod">{{ pic(l.product, "small") }} <span>{{ l.product.name }}</span></td>
+    <td>{{ l.product.price|money }}</td>
+    <td>
+      <form method="post" action="{{ url_for('shop.cart_update', product_id=l.product.id) }}" class="row">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="number" name="qty" value="{{ l.qty }}" min="0" max="{{ l.product.stock }}" step="1" class="qty">
+        <button>ОК</button>
+      </form>
+    </td>
+    <td>{{ l.subtotal|money }}</td>
+    <td>
+      <form method="post" action="{{ url_for('shop.cart_remove', product_id=l.product.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="link danger">Убрать</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+<p class="total">Итого: {{ total|money }}</p>
+<a class="btn" href="{{ url_for('shop.checkout') }}">Оформить заказ</a>
+{% endif %}
+{% endblock %}

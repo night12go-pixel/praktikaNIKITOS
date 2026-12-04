@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pic %}
+{% block content %}
+<form method="get" class="filters">
+  <input name="q" value="{{ q }}" placeholder="Поиск товаров">
+  <select name="category">
+    <option value="">Все категории</option>
+    {% for c in categories %}<option value="{{ c.id }}" {{ 'selected' if c.id == category }}>{{ c.name }}</option>{% endfor %}
+  </select>
+  <select name="sort">
+    <option value="new" {{ 'selected' if sort == 'new' }}>Сначала новые</option>
+    <option value="price_asc" {{ 'selected' if sort == 'price_asc' }}>Дешевле</option>
+    <option value="price_desc" {{ 'selected' if sort == 'price_desc' }}>Дороже</option>
+    <option value="name" {{ 'selected' if sort == 'name' }}>По названию</option>
+  </select>
+  <button>Найти</button>
+</form>
+{% if not products %}<p class="muted">Ничего не найдено.</p>{% endif %}
+<div class="grid">
+  {% for p in products %}
+  <div class="card">
+    <a href="{{ url_for('shop.product', product_id=p.id) }}">{{ pic(p) }}</a>
+    <div class="muted small">{{ p.category }}</div>
+    <a href="{{ url_for('shop.product', product_id=p.id) }}"><b>{{ p.name }}</b></a>
+    <div class="price">{{ p.price|money }}</div>
+    {% if p.stock > 0 %}
+    <form method="post" action="{{ url_for('shop.cart_add', product_id=p.id) }}" class="row">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="number" name="qty" value="1" min="1" max="{{ p.stock }}" step="1" class="qty" aria-label="Количество">
+      <button>В корзину</button>
+    </form>
+    {% else %}<span class="muted">Недоступно</span>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

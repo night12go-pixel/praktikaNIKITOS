@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pic %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('shop.catalog') }}">← В каталог</a>
+<div class="card product">
+  {{ pic(p, "large") }}
+  <h1>{{ p.name }}</h1>
+  <div class="muted">{{ p.category }}</div>
+  <p>{{ p.description }}</p>
+  <div class="price">{{ p.price|money }}</div>
+  {% if p.stock > 0 %}
+    <p class="muted">В наличии: {{ p.stock }} шт.</p>
+    <form method="post" action="{{ url_for('shop.cart_add', product_id=p.id) }}" class="row">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="number" name="qty" value="1" min="1" max="{{ p.stock }}" step="1" class="qty" aria-label="Количество">
+      <button>В корзину</button>
+    </form>
+  {% else %}<p class="muted">Недоступно</p>{% endif %}
+</div>
+{% endblock %}

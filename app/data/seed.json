@@ -1,0 +1,127 @@
+{
+  "categories": [
+    "Электроника",
+    "Одежда",
+    "Книги",
+    "Дом и кухня"
+  ],
+  "products": [
+    {
+      "category": "Электроника",
+      "name": "Беспроводные наушники",
+      "emoji": "🎧",
+      "price": 3490,
+      "stock": 15,
+      "description": "Bluetooth 5.3, до 30 часов работы, шумоподавление.",
+      "image": "img/products/headphones.svg"
+    },
+    {
+      "category": "Электроника",
+      "name": "Умные часы",
+      "emoji": "⌚",
+      "price": 5990,
+      "stock": 8,
+      "description": "Пульс, шаги, уведомления, защита от воды.",
+      "image": "img/products/smartwatch.svg"
+    },
+    {
+      "category": "Электроника",
+      "name": "Портативная колонка",
+      "emoji": "🔊",
+      "price": 2790,
+      "stock": 12,
+      "description": "Громкий звук, 12 часов музыки, влагозащита.",
+      "image": "img/products/speaker.svg"
+    },
+    {
+      "category": "Электроника",
+      "name": "Powerbank 20000 mAh",
+      "emoji": "🔋",
+      "price": 1990,
+      "stock": 20,
+      "description": "Быстрая зарядка, два USB-порта и Type-C.",
+      "image": "img/products/powerbank.svg"
+    },
+    {
+      "category": "Одежда",
+      "name": "Худи оверсайз",
+      "emoji": "🧥",
+      "price": 3290,
+      "stock": 10,
+      "description": "Плотный хлопок, свободный крой, капюшон.",
+      "image": "img/products/hoodie.svg"
+    },
+    {
+      "category": "Одежда",
+      "name": "Кроссовки беговые",
+      "emoji": "👟",
+      "price": 4590,
+      "stock": 6,
+      "description": "Лёгкие, амортизирующая подошва, дышащая сетка.",
+      "image": "img/products/sneakers.svg"
+    },
+    {
+      "category": "Одежда",
+      "name": "Рюкзак городской",
+      "emoji": "🎒",
+      "price": 2190,
+      "stock": 14,
+      "description": "Отделение для ноутбука 15\", водоотталкивающая ткань.",
+      "image": "img/products/backpack.svg"
+    },
+    {
+      "category": "Книги",
+      "name": "Python для начинающих",
+      "emoji": "📘",
+      "price": 890,
+      "stock": 30,
+      "description": "Основы языка с практическими заданиями.",
+      "image": "img/products/python-book.svg"
+    },
+    {
+      "category": "Книги",
+      "name": "Чистый код",
+      "emoji": "📗",
+      "price": 1290,
+      "stock": 18,
+      "description": "Как писать понятный и поддерживаемый код.",
+      "image": "img/products/clean-code.svg"
+    },
+    {
+      "category": "Книги",
+      "name": "Блокнот для заметок",
+      "emoji": "📓",
+      "price": 290,
+      "stock": 50,
+      "description": "А5, 96 листов, плотная бумага.",
+      "image": "img/products/notebook.svg"
+    },
+    {
+      "category": "Дом и кухня",
+      "name": "Электрочайник",
+      "emoji": "☕",
+      "price": 1790,
+      "stock": 9,
+      "description": "1,7 л, автоотключение, стальной корпус.",
+      "image": "img/products/kettle.svg"
+    },
+    {
+      "category": "Дом и кухня",
+      "name": "Набор кружек",
+      "emoji": "🍵",
+      "price": 990,
+      "stock": 25,
+      "description": "Керамика, 4 штуки по 350 мл.",
+      "image": "img/products/mugs.svg"
+    },
+    {
+      "category": "Дом и кухня",
+      "name": "Настольная лампа",
+      "emoji": "💡",
+      "price": 1490,
+      "stock": 11,
+      "description": "Регулировка яркости и температуры света.",
+      "image": "img/products/lamp.svg"
+    }
+  ]
+}

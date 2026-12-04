@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Мои заказы{% endblock %}
+{% block content %}
+<h1>Мои заказы</h1>
+{% if not orders %}<p class="muted">Заказов пока нет.</p>{% endif %}
+<table>
+  {% for o in orders %}
+  <tr>
+    <td><a href="{{ url_for('shop.order_view', order_id=o.id) }}">Заказ №{{ o.id }}</a></td>
+    <td>{{ o.created_at }}</td>
+    <td>{{ o.total|money }}</td>
+    <td><span class="badge {{ o.status }}">{{ statuses[o.status] }}</span></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

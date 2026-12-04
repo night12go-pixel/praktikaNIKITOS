@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+<h1>Регистрация</h1>
+<form method="post" class="form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Имя <input name="name" value="{{ name }}" required maxlength="40"></label>
+  <label>Email <input type="email" name="email" value="{{ email }}" required></label>
+  <label>Пароль (мин. 6 символов) <input type="password" name="password" required minlength="6"></label>
+  <button>Создать аккаунт</button>
+</form>
+{% endblock %}

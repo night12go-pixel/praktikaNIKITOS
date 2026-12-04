@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pic %}
+{% block title %}Товары{% endblock %}
+{% block content %}
+<h1>Товары</h1>
+<p><a class="btn" href="{{ url_for('admin.product_new') }}">+ Новый товар</a> <a href="{{ url_for('admin.dashboard') }}">← К заказам</a></p>
+<table>
+  <tr><th>Товар</th><th>Категория</th><th>Цена</th><th>Остаток</th><th>Активен</th><th></th></tr>
+  {% for p in products %}
+  <tr>
+    <td class="prod">{{ pic(p, "small") }} <span>{{ p.name }}</span></td><td>{{ p.category }}</td><td>{{ p.price|money }}</td>
+    <td>{{ p.stock }}</td><td>{{ 'да' if p.active else 'нет' }}</td>
+    <td><a href="{{ url_for('admin.product_edit', product_id=p.id) }}">Изменить</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

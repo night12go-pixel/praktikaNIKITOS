@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Оформление заказа{% endblock %}
+{% block content %}
+<h1>Оформление заказа</h1>
+<ul>{% for l in lines %}<li>{{ l.product.name }} × {{ l.qty }} — {{ l.subtotal|money }}</li>{% endfor %}</ul>
+<p class="total">К оплате: {{ total|money }}</p>
+<form method="post" class="form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Имя получателя <input name="name" value="{{ form.name }}" required maxlength="60"></label>
+  <label>Телефон <input name="phone" value="{{ form.phone }}" required maxlength="20" placeholder="+7 900 000-00-00"></label>
+  <label>Адрес доставки <textarea name="address" required maxlength="200">{{ form.address }}</textarea></label>
+  <button>Подтвердить заказ</button>
+</form>
+<p class="muted small">Оплата при получении.</p>
+{% endblock %}

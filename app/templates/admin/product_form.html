@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pic %}
+{% block title %}{{ 'Новый товар' if is_new else 'Редактирование' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Новый товар' if is_new else 'Редактирование товара' }}</h1>
+<form method="post" class="form" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Название <input name="name" value="{{ p.name }}" required maxlength="80"></label>
+  {% if p.image %}<div>Текущая картинка:<br>{{ pic(p, "medium") }}</div>{% endif %}
+  <label>Картинка товара (PNG, JPG, GIF, WEBP до 2 МБ)
+    <input type="file" name="image" accept="image/png,image/jpeg,image/gif,image/webp">
+  </label>
+  <label>Иконка (эмодзи, если нет картинки) <input name="emoji" value="{{ p.emoji }}" maxlength="4"></label>
+  <label>Категория
+    <select name="category_id">
+      {% for c in categories %}<option value="{{ c.id }}" {{ 'selected' if c.id == p.category_id }}>{{ c.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Описание <textarea name="description">{{ p.description }}</textarea></label>
+  <label>Цена, ₽ <input type="number" name="price" value="{{ p.price }}" min="0" required></label>
+  <label>Остаток на складе <input type="number" name="stock" value="{{ p.stock }}" min="0" required></label>
+  <label class="check"><input type="checkbox" name="active" {{ 'checked' if p.active }}> Показывать в каталоге</label>
+  <button>Сохранить</button>
+</form>
+{% endblock %}
